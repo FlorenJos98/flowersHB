@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¡Feliz Cumpleaños!</title>
+
+  <style>
+    :root {
+      --color-flor: #6a02e0;
+      --bg-color: #ffe0c3;
+      --cake-1: #ffb3c6;
+      --cake-2: #ffc8dd;
+      --cake-3: #cdb4db;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: var(--bg-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* ====== FLORES CAYENDO ====== */
+    .flor {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 10;
+      animation: caer var(--d) linear forwards;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+        opacity: 1;
+      }
+      25% { transform: translateX(15px) rotate(90deg); }
+      50% { transform: translateX(-15px) rotate(180deg); }
+      75% { transform: translateX(15px) rotate(270deg); }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(0);
+        opacity: 2;
+      }
+    }
+
+    /* ====== CONTENEDOR PRINCIPAL ====== */
+    .contenedor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .mensaje {
+      margin-bottom: 50px;
+      font-size: 3.5rem;
+      color: #6a02e0;
+      font-weight: bold;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* ====== PASTEL MEJORADO ====== */
+    .pastel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nivel {
+      position: relative;
+      border-radius: 15px 15px 5px 5px;
+      box-shadow: inset -10px 0 rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.1);
+      z-index: 2;
+    }
+
+    /* Glaseado chorreando */
+    .nivel::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 25px;
+      background-image: radial-gradient(circle at 15% 100%, white 20%, transparent 21%),
+                        radial-gradient(circle at 45% 100%, white 25%, transparent 26%),
+                        radial-gradient(circle at 75% 100%, white 20%, transparent 21%);
+      background-size: 33% 100%;
+      filter: drop-shadow(0 2px 0 rgba(0,0,0,0.05));
+      border-radius: 15px 15px 0 0;
+      opacity: 0.8;
+    }
+
+    .nivel-1 { width: 280px; height: 100px; background: var(--cake-1); margin-top: -10px; z-index: 1; }
+    .nivel-2 { width: 200px; height: 85px; background: var(--cake-2); margin-top: -10px; z-index: 2; }
+    .nivel-3 { width: 130px; height: 70px; background: var(--cake-3); z-index: 3; }
+
+    /* Plato del pastel */
+    .plato {
+      width: 340px;
+      height: 15px;
+      background: #eee;
+      border-radius: 50%;
+      margin-top: -5px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* ====== VELA ====== */
+    .vela {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 45px;
+      background: linear-gradient(to right, #e63946, #f1faee);
+      border-radius: 3px;
+    }
+
+    .flama {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle, #fff 10%, #ffd166 40%, #ff7b00 80%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 20px #ffb703;
+      animation: parpadeo 0.6s infinite alternate ease-in-out;
+    }
+
+    @keyframes parpadeo {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 0.9; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="contenedor">
+    <div class="mensaje">¡Feliz Cumple!</div>
+    <div class="mensaje">VALU</div>
+
+    <div class="pastel">
+      <div class="nivel nivel-3">
+        <div class="vela">
+          <div class="flama"></div>
+        </div>
+      </div>
+      <div class="nivel nivel-2"></div>
+      <div class="nivel nivel-1"></div>
+      <div class="plato"></div>
+    </div>
+  </div>
+
+  <script>
+    const flores = ['🌸', '🌷', '🌻', '✨', '🌼'];
+
+    function crearFlor() {
+      const flor = document.createElement('div');
+      flor.classList.add('flor');
+      
+      flor.innerText = flores[Math.floor(Math.random() * flores.length)];
+      
+      const xPos = Math.random() * 100;
+      const duracion = Math.random() * 5 + 7; 
+      const tamaño = Math.random() * 1 + 2.5; 
+      
+      flor.style.left = xPos + 'vw';
+      flor.style.fontSize = tamaño + 'rem';
+      flor.style.setProperty('--d', duracion + 's');
+
+      document.body.appendChild(flor);
+
+      setTimeout(() => {
+        flor.remove();
+      }, duracion * 1000);
+    }
+    setInterval(crearFlor, 300);
+  </script>
+
+</body>
+</html>
